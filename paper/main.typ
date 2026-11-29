@@ -119,23 +119,132 @@
   publisher = {European Language Resources Association (ELRA)},
   url = {https://aclanthology.org/L12-1352/}
 }
+
+@article{hattie2007,
+  author = {Hattie, John and Timperley, Helen},
+  title = {{The Power of Feedback}},
+  journal = {Review of Educational Research},
+  year = {2007},
+  volume = {77},
+  number = {1},
+  pages = {81--112},
+  doi = {10.3102/003465430298487}
+}
+
+@article{tai2018,
+  author = {Tai, Joanna and Ajjawi, Rola and Boud, David and Dawson, Phillip and Panadero, Ernesto},
+  title = {{Developing evaluative judgement: enabling students to make decisions about the quality of work}},
+  journal = {Higher Education},
+  year = {2018},
+  volume = {76},
+  number = {3},
+  pages = {467--481},
+  doi = {10.1007/s10734-017-0220-3}
+}
+
+@article{kasneci2023,
+  author = {Kasneci, Enkelejda and Sessler, Kathrin and Küchemann, Stefan and Bannert, Maria and Dementieva, Daryna and Fischer, Frank and Gasser, Urs and Groh, Georg and Günnemann, Stephan and Hüllermeier, Eyke and Krusche, Stephan and Kutyniok, Gitta and Michaeli, Tilman and Nerdel, Claudia and Pfeffer, Jürgen and Poquet, Oleksandra and Sailer, Michael and Schmidt, Albrecht and Seidel, Tina and Stadler, Matthias and Weller, Jochen and Kuhn, Jochen and Kasneci, Gjergji},
+  title = {{ChatGPT for good? On opportunities and challenges of large language models for education}},
+  journal = {Learning and Individual Differences},
+  year = {2023},
+  volume = {103},
+  pages = {102274},
+  doi = {10.1016/j.lindif.2023.102274}
+}
+
+@article{bastani2025,
+  author = {Bastani, Hamsa and Bastani, Osbert and Sungu, Alp and Ge, Haosen and Kabakcı, Özge and Mariman, Rei},
+  title = {{Generative AI without guardrails can harm learning: Evidence from high school mathematics}},
+  journal = {Proceedings of the National Academy of Sciences},
+  year = {2025},
+  volume = {122},
+  number = {26},
+  pages = {e2422633122},
+  doi = {10.1073/pnas.2422633122}
+}
+
+@inproceedings{liffiton2023,
+  author = {Liffiton, Mark and Sheese, Brad and Savelka, Jaromir and Denny, Paul},
+  title = {{CodeHelp: Using Large Language Models with Guardrails for Scalable Support in Programming Classes}},
+  booktitle = {Proceedings of the 23rd Koli Calling International Conference on Computing Education Research},
+  year = {2023},
+  pages = {1--11},
+  publisher = {Association for Computing Machinery},
+  doi = {10.1145/3631802.3631830}
+}
+
+@inproceedings{kazemitabaar2024,
+  author = {Kazemitabaar, Majeed and Ye, Runlong and Wang, Xiaoning and Henley, Austin Z. and Denny, Paul and Craig, Michelle and Grossman, Tovi},
+  title = {{CodeAid: Evaluating a Classroom Deployment of an LLM-based Programming Assistant that Balances Student and Educator Needs}},
+  booktitle = {Proceedings of the 2024 CHI Conference on Human Factors in Computing Systems},
+  year = {2024},
+  pages = {1--20},
+  address = {Honolulu, HI, USA},
+  publisher = {Association for Computing Machinery},
+  doi = {10.1145/3613904.3642773}
+}
+
+@article{kenny2014,
+  author = {Kenny, Dorothy and Doherty, Stephen},
+  title = {{Statistical machine translation in the translation curriculum: overcoming obstacles and empowering translators}},
+  journal = {The Interpreter and Translator Trainer},
+  year = {2014},
+  volume = {8},
+  number = {2},
+  pages = {276--294},
+  doi = {10.1080/1750399X.2014.936112}
+}
+
+@article{moorkens2018,
+  author = {Moorkens, Joss},
+  title = {{What to expect from Neural Machine Translation: a practical in-class translation evaluation exercise}},
+  journal = {The Interpreter and Translator Trainer},
+  year = {2018},
+  volume = {12},
+  number = {4},
+  pages = {375--387},
+  doi = {10.1080/1750399X.2018.1501639}
+}
+
+@inproceedings{hao2025,
+  author = {Hao, Xindi and Zhang, Shuyin},
+  title = {{Investigating the Integration of LLMs into Trainee Translators' Practice and Learning: A Questionnaire-based Study on Translator-AI Interaction}},
+  booktitle = {Proceedings of Machine Translation Summit XX: Volume 1},
+  year = {2025},
+  pages = {468--484},
+  address = {Geneva, Switzerland},
+  publisher = {European Association for Machine Translation},
+  url = {https://aclanthology.org/2025.mtsummit-1.37/}
+}
+
+@inproceedings{fernandes2023,
+  author = {Fernandes, Patrick and Deutsch, Daniel and Finkelstein, Mara and Riley, Parker and Martins, André and Neubig, Graham and Garg, Ankush and Clark, Jonathan and Freitag, Markus and Firat, Orhan},
+  title = {{The Devil Is in the Errors: Leveraging Large Language Models for Fine-grained Machine Translation Evaluation}},
+  booktitle = {Proceedings of the Eighth Conference on Machine Translation},
+  year = {2023},
+  pages = {1066--1083},
+  address = {Singapore},
+  publisher = {Association for Computational Linguistics},
+  doi = {10.18653/v1/2023.wmt-1.100},
+  url = {https://aclanthology.org/2023.wmt-1.100/}
+}
 ```
 
 #add-bib-resource(referencias.text)
 
 #abstract[
-We present the Educational Translation Tool, an educational web application for practicing translation from English into European Portuguese. The prototype combines a segmented editor with persistence, translation memory, student justifications, a version history with word-level comparison and a chronological view of the student's actions, five deterministic checks and on-demand hints generated by a Qwen model run locally through Ollama. The feedback design, which aims to keep revision in the student's hands, is grounded in a document-based review of seven tools; when rule and model issues are merged, each keeps its origin, and a heuristic filter limits possible solution disclosure. Functional verification comprised 153 automated tests. Exploratory runs with the real model revealed useful detections, false alarms and hints that give away the correction, and informed a revised prompt. On 40 held-out cases, the rules detected every problem in their scope, the model alone missed all glossary violations, and the hybrid approach reached an F1 of 95.2% in the main scope. The revised prompt barely changed detection but reduced the hints that disclose the correction from 15 of 20 to 1 of 19. The pedagogical effectiveness of the tool with students remains a question for future research.
+Translation students need feedback that helps them find and correct problems without being handed the answer. We present the Educational Translation Tool, a web application for practicing translation from English into European Portuguese that combines a computer-assisted translation (CAT) editor with five deterministic checks and on-demand hints from a small language model (Qwen3 4B) run locally through Ollama. The editor also keeps a translation memory, the student's justifications, the version history of each segment and a chronological view of the student's actions. When the issues raised by the rules and by the model are merged, each keeps its origin, and a heuristic filter generalizes model hints that appear to reveal the correction. We evaluated the tool internally on 40 held-out synthetic cases, comparing the detection of rules, model and hybrid approach and the feedback produced with two versions of the instructions given to the model: prompt v3, used during development, and prompt v4, rewritten after a diagnostic analysis so that hints locate a problem without stating the correction. The rules detected every problem in their scope, the model alone missed all glossary violations, and the hybrid approach reached an F1 of 95.2%. Changing the prompt barely affected detection, but the model issues that disclosed the correction fell from 15 of 20 with v3 to 1 of 19 with v4, with comparable correctness. With a small local model, the prompt thus mainly controls how much of the answer is revealed rather than what is detected. The effects of the tool on student learning remain to be studied.
 ]
 
 = Introduction
 
-Computer-assisted translation (CAT) tools such as Trados Studio, memoQ and OmegaT organize work around segmented editing, translation memories and terminology resources.#footnote[Trados Studio: #link("https://www.trados.com/product/studio/")\; memoQ translator pro: #link("https://www.memoq.com/product/memoq-translator-pro/")\; OmegaT: #link("https://omegat.org/"). All URLs in this paper were accessed on 22 November 2026.] <fn-cat> In translator education, the use of these resources goes hand in hand with the need to develop the ability to assess proposals and justify choices. The exploratory study by #citet("dogru2026") illustrates this dimension by showing how comparison and post-editing tasks can make students' evaluative judgement observable.
+Computer-assisted translation (CAT) tools such as Trados Studio, memoQ and OmegaT organize work around segmented editing, translation memories and terminology resources.#footnote[Trados Studio: #link("https://www.trados.com/product/studio/")\; memoQ translator pro: #link("https://www.memoq.com/product/memoq-translator-pro/")\; OmegaT: #link("https://omegat.org/"). All URLs in this paper were accessed on 22 November 2026.] <fn-cat> Translator education has long sought to integrate such technologies into the curriculum, so that students understand the tools they will use rather than simply operate them #cite("kenny2014"), and to turn the evaluation of machine output into a learning activity #cite("moorkens2018"). With large language models (LLMs), trainee translators already use generative tools in their practice, although their systematic integration into teaching is still limited #cite("hao2025"). Alongside these resources, students need to develop evaluative judgement, the capability to make decisions about the quality of their own work and that of others #cite("tai2018"). The exploratory study by #citet("dogru2026") shows how comparison and post-editing tasks can make this judgement observable in AI-mediated translation.
 
-The feedback produced by a tool, however, shapes the revision work that remains the student's responsibility. When the system points to an equivalent or rewrites the translation, it may immediately resolve the passage in question; a hint, in contrast, can guide the comparison between source and translation while leaving the reformulation to the student. The challenge is therefore to produce information specific enough to support revision while controlling how much of the answer is disclosed.
+The feedback produced by a tool, however, shapes the revision work that remains the student's responsibility. When the system points to an equivalent or rewrites the translation, it may immediately resolve the passage in question; a hint, in contrast, can guide the comparison between source and translation while leaving the reformulation to the student. Research on feedback suggests that it is most effective when it shows learners where they stand and what to do next, rather than only supplying the correct answer #cite("hattie2007"). Evidence from LLM tutoring points in the same direction: in a field experiment, students with unrestricted access to a GPT-4 tutor performed better during practice but worse once access was removed, whereas a tutor designed to give hints instead of answers largely avoided this harm #cite("bastani2025"). The challenge is therefore to produce information specific enough to support revision while controlling how much of the answer is disclosed.
 
 The Educational Translation Tool explores this balance for short texts translated from English into European Portuguese (EN–PT-PT), through a workflow in which the student writes the translation, uses CAT resources, runs explicit checks and requests hints from a local model. Our contribution combines an inspectable implementation,#footnote[Source code, case sets, prompts, collection reports and annotation sheets: #link("https://github.com/le-lab-um/edu-translation-tool").] <fn-repo> the identification of the origin of each issue and a protocol that evaluates problem detection and feedback quality separately.
 
-This paper characterizes the prototype, describes the evaluation protocol and reports an internal evaluation on 40 held-out cases, which compares rules, model and hybrid approach and two versions of the prompt.
+This paper characterizes the prototype, describes the evaluation protocol and reports an internal evaluation on 40 held-out cases, which compares rules, model and hybrid approach. We call _prompt_ the instructions sent to the model with each request and number its successive versions from v1 to v4. The evaluation compares v3, the version used during development, with v4, which we rewrote after a diagnostic analysis so that the feedback locates a problem without stating the correction.
 
 == Concepts and Scope
 
@@ -164,7 +273,7 @@ RQ1 addresses the detection produced by EO2 and EO3, while RQ2 assesses the feed
 
 == Review Criteria
 
-Our document-based review was oriented toward the design of the prototype and covered seven systems, selected because they represent professional CAT tools, open alternatives, educational platforms or translation evaluation tools. Drawing on official documentation, repositories and scientific articles, we analyzed for each system access to the source code, rule-based QA, LLM-based feedback, instrumentation and educational framing.
+Our document-based review was oriented toward the design of the prototype and covered seven systems, selected because they represent professional CAT tools, open alternatives, educational platforms or translation evaluation tools. Drawing on official documentation, repositories and scientific articles, we analyzed for each system access to the source code, rule-based QA, LLM-based feedback, instrumentation and educational framing. We complement this review with research on technology in translator education, on feedback and on the use of LLMs in education, which grounds the pedagogical choices of the prototype.
 
 The selection seeks to gather relevant functional and pedagogical references; it is neither a systematic literature review nor a performance comparison based on running the tools ourselves. The characteristics presented derive from the sources cited, with "ND" used when a characteristic was not documented in the sources analyzed. Peer-reviewed work is listed in the references, while official documentation, product pages and repositories are given in footnotes; since online content may change, all of them were accessed on the same date.
 
@@ -207,13 +316,21 @@ Among tools with an educational focus, *postedit.me* centers on post-editing tra
   scope: "parent",
 ) <tab-tools>
 
+== Technology and LLMs in Translator Education
+
+Teaching translation technology has long meant more than training students to operate tools. #citet("kenny2014") argue that translator educators should engage with machine translation in depth, so that students understand and can act on the technology instead of being subject to it, and #citet("moorkens2018") describes an in-class exercise in which students assess machine translation output for adequacy, post-editing effort and errors. In both cases, evaluating the output of a system is itself a learning activity. The arrival of LLMs extends this concern to generative tools: #citet("hao2025") survey how trainee translators use LLMs, how often and with what satisfaction, and point to the limits of current models for translation work. #citet("dogru2026") observes students' evaluative judgement in AI-mediated translation and post-editing. These studies treat the model mainly as an object of evaluation or as a partner whose output the student assesses; our prototype instead places the model behind explicit checks and limits how much of the correction its feedback reveals.
+
+== LLMs in Education and Solution Disclosure
+
+The educational use of LLMs combines opportunities, such as on-demand and personalized support, with risks that include incorrect or biased output, overreliance and the need for human oversight #cite("kasneci2023"). The study by #citet("bastani2025") shows that the design of the tool matters: the same model harmed later performance when it gave answers freely, whereas a version constrained to give hints largely avoided this effect. Programming education offers close parallels. CodeHelp places guardrails around an LLM so that it helps students without writing solutions for them #cite("liffiton2023"), and CodeAid, deployed in a course with about 700 students, was designed to give pedagogically appropriate help without revealing code solutions, balancing students' wish for direct answers with educators' concerns #cite("kazemitabaar2024"). These systems share our premise that the feedback should leave the resolution to the student, and they show that such constraints must be evaluated, since a model may still give away the answer or produce incorrect help.
+
 == Pedagogical Feedback and Positioning
 
-The concept of scaffolding #cite("wood1976") underpins support that leaves part of the resolution to the student. For translation analysis, the MQM (_Multidimensional Quality Metrics_) typology organizes problem categories such as accuracy, terminology, linguistic conventions and style,#footnote[MQM Council, _The MQM Error Typology_: #link("https://www.themqm.org/mqm-pillars/typology/").] providing a framework for the operational selection of categories in this prototype. Issues are presented by category, explanation and hint, without severity levels or an overall quality score.
+The concept of scaffolding #cite("wood1976") underpins support that leaves part of the resolution to the student, and feedback research distinguishes feedback that guides the learner's process from feedback that only supplies the correct answer #cite("hattie2007"). For translation analysis, the MQM (_Multidimensional Quality Metrics_) typology organizes problem categories such as accuracy, terminology, linguistic conventions and style,#footnote[MQM Council, _The MQM Error Typology_: #link("https://www.themqm.org/mqm-pillars/typology/").] providing a framework for the operational selection of categories in this prototype. Issues are presented by category, explanation and hint, without severity levels or an overall quality score.
 
-The use of language models in translation evaluation is illustrated by GEMBA-MQM, which uses GPT-4 to locate likely errors without requiring a human reference translation and discusses the dependence on a proprietary model #cite("kocmi2023"). #citet("qian2026"), in turn, study GPT-5 as a revision partner with MQM-inspired prompts, documenting both agreement with human judgements and incorrect assessments. These works show the importance of assessing the content of the feedback rather than only counting issues; transferring this approach to a smaller local model therefore requires verifying its performance separately.
+The use of language models in translation evaluation is illustrated by GEMBA-MQM, which uses GPT-4 to locate likely errors without requiring a human reference translation and discusses the dependence on a proprietary model #cite("kocmi2023"), and by AutoMQM, which prompts LLMs to identify and categorize error spans #cite("fernandes2023"). #citet("qian2026"), in turn, study GPT-5 as a revision partner with MQM-inspired prompts, documenting both agreement with human judgements and incorrect assessments. These works show the importance of assessing the content of the feedback rather than only counting issues. They rely on large models whose output is meant for evaluators or revisers; transferring the approach to a small local model whose feedback is read by students therefore requires verifying both its detection and how much of the correction it reveals.
 
-The study by #citet("dogru2026") examines justifications in comparison and post-editing tasks, while Translog-II #cite("carl2012") provides a reference for logging reading and writing activity for empirical research. In our prototype, instrumentation focuses on discrete events, such as saving a translation, running a check or requesting a hint. Each save that changes a translation or its justification is also kept as a version, so the saved states of a segment can be reviewed, although edits between saves are not recorded. The editor orders these events chronologically to show the student the path followed in each exercise.
+Justifications are also central to the comparison and post-editing tasks studied by #citet("dogru2026"), while Translog-II #cite("carl2012") provides a reference for logging reading and writing activity for empirical research. In our prototype, instrumentation focuses on discrete events, such as saving a translation, running a check or requesting a hint. Each save that changes a translation or its justification is also kept as a version, so the saved states of a segment can be reviewed, although edits between saves are not recorded. The editor orders these events chronologically to show the student the path followed in each exercise.
 
 @tab-tools summarizes components that already exist in different systems and helps position our implementation choices, in particular relative to a close reference such as LoopCAT. What this project adds is the combination of explicit rules, model hints with control of possible disclosure, student justifications, a version history with word-level comparison and a chronological view of the student's actions, in an inspectable EN–PT-PT application. Unlike the per-segment history of LoopCAT, the history here keeps the reasons the student gives for each version next to the text. We therefore assess the contribution within the prototype developed, without claiming that this combination is unique among existing systems.
 
@@ -500,7 +617,7 @@ We report the feedback in two views: the issues returned by the model and the is
 
 We refined the feedback in two phases. The first was a diagnostic analysis of the initial configuration, with prompt v3, on development examples. Assessing the responses with the RQ2 grid revealed patterns of false alarms, omissions, inadequate explanations and solution disclosure (@sec-diagnostic). This analysis informed the revision of the generation instructions; the filter was not changed.
 
-The second phase was the comparative evaluation of the configurations. The revised prompt, called v4, was fixed after the diagnostic analysis and its hash recorded. Both configurations were then run, one after the other, on the same test set, whose sources were excluded from the development, demonstration and calibration phases. Examples whose responses were examined to guide changes were kept in the development set.
+The second phase was the comparative evaluation of the configurations. The revised prompt, v4, was fixed after the diagnostic analysis and its hash recorded. Both configurations were then run, one after the other, on the same test set, whose sources were excluded from the development, demonstration and calibration phases. Examples whose responses were examined to guide changes were kept in the development set.
 
 When comparing the effect of the prompt, we kept the model, the generation parameters and the filter constant. Prompt revisions act only on the inference instructions; the model's weights remain as distributed.
 
@@ -555,9 +672,9 @@ For `Do not bypass the safety check.` translated as _Podes ignorar a verificaç�
 
 For `She gave a lecture on the results.` translated as _Deu uma leitura sobre os resultados._ (a false-friend rendering, literally 'gave a reading'), Qwen classified the problem as terminology despite the empty glossary and suggested _apresentação_ ('presentation') in the hint. The response passed through the filter because single quotes are only searched for in `meaning_context` issues, and the adapter does not check the consistency between the category and the glossary. A wrong category can thus prevent one of the disclosure-control heuristics from being applied. The case also shows a gap between identifying a plausible problem, assigning the correct operational category and preserving the student's reformulation work.
 
-When `80 °C` was replaced by `80 °F`, the numeric rule remained silent because the value 80 was preserved. The model flagged the unit and the filter generalized the feedback. This case supports the separation of scopes planned for RQ1. For the idiom _broke the ice_, no issue was raised, but the acceptability of the translation _partiu o gelo_ is flagged for discussion, and the annotation must be resolved before computing metrics.
+When `80 °C` was replaced by `80 °F`, the numeric rule remained silent because the value 80 was preserved. The model flagged the unit and the filter generalized the feedback. This case supports the separation of scopes planned for RQ1. For the idiom _broke the ice_, no issue was raised; the acceptability of the translation _partiu o gelo_ remained open in the provisional annotation, so no metrics were computed for this set.
 
-The logs reveal failures and help us prepare the grid. The annotation proposal does not yet allow a final disclosure rate to be reported. The assessment of a hint may also diverge across criteria, as in the case of a clear message that provides the correction or a generic message that preserves a false alarm.
+The logs revealed failures and helped us prepare the grid. Because the annotations of this set are provisional, we do not report a disclosure rate for it. The assessment of a hint may also diverge across criteria, as in the case of a clear message that provides the correction or a generic message that preserves a false alarm.
 
 == Diagnostic Analysis and Prompt v4 <sec-diagnostic>
 
@@ -639,6 +756,8 @@ The filter generalized 5 issues with v3 and 2 with v4, because v4 rarely quotes 
 
 The results separate two properties of the feedback. Detection depends mainly on the method: the rules are exact within their scope but fail on formats and phenomena they do not model, and the model adds meaning issues, units and added numbers but misses glossary violations and raises false alarms. The prompt barely changes detection, but it controls how the feedback is phrased: v4 nearly eliminated disclosure without reducing correctness. The hybrid approach combines the recall of the rules with the model's coverage, at the cost of showing the model's false alarms. The false alarms on acceptable translations resisted every prompt revision, which suggests that they depend on the model rather than on the instructions. These conclusions rest on a small synthetic set, in which a difference of one case changes the metrics noticeably.
 
+The results are consistent with research on LLMs in education. As in the tutor with safeguards studied by #citet("bastani2025") and in CodeHelp #cite("liffiton2023"), constraining what the model may say reduced the disclosure of the answer, and in our case it did so without making the feedback less correct. The false alarms that resisted every prompt revision echo the incorrect assessments reported for LLMs as revision partners #cite("qian2026") and the risk of inaccurate output noted by #citet("kasneci2023"). In our design, the origin label and the priority given to the rules make this uncertainty visible: the student is expected to decide whether a model suggestion applies, which is the kind of evaluative judgement the tool aims to support #cite("tai2018"). Whether students actually exercise that judgement, or simply accept or ignore the suggestions, can only be established with students.
+
 = Threats to Validity and Limitations
 
 *Reference and annotation.* We develop the system and decide the annotations by consensus, which introduces bias. The initial proposals and their review are recorded, but the lack of independent annotation limits the assessment of the reliability of the judgements. The reference of the test set was fixed before the responses were collected. The RQ1 metrics were computed before the RQ2 proposal was prepared, which may reveal the prompt version of a few rows, and the style of v3 can also be recognized. The development and calibration judgements remain provisional.
@@ -655,7 +774,7 @@ The results separate two properties of the feedback. Detection depends mainly on
 
 The Educational Translation Tool implements a workflow of writing, checking, reuse and hint-based revision in an EN–PT-PT application with inspectable components. The five rules and the memory provide formal support and explicit reuse. The integration with Qwen adds meaning issues, and the merge identifies the origin of each issue.
 
-On 40 held-out cases, the rules detected every problem in their scope, while the model alone missed all glossary violations and raised false alarms; the hybrid approach kept full recall in the main scope, with an F1 of 95.2% using prompt v4. The revised prompt barely changed detection but reduced the issues that disclosed the correction from 15 of 20 to 1 of 19, and none of the feedback shown to the student disclosed it. False alarms on acceptable translations remain the main weakness of the model.
+On 40 held-out cases, the rules detected every problem in their scope, while the model alone missed all glossary violations and raised false alarms; the hybrid approach kept full recall in the main scope, with an F1 of 95.2% using prompt v4. Prompt v4, which asks the model for a short open question instead of a correction, barely changed detection but reduced the model issues that disclosed the correction from 15 of 20 to 1 of 19, and none of the feedback shown to the student disclosed it. False alarms on acceptable translations remain the main weakness of the model.
 
 The editor also gives each segment a persistent identity that survives edits to the source, keeps the student's justifications and the version history of each segment, compares versions word by word and shows the student's actions in chronological order. Future work includes evaluating other local models, documenting the conditions of use and adding user accounts for shared use. A future evaluation with students could study how hints influence revision, decision-making and learning.
 
