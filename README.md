@@ -40,7 +40,7 @@ The full results and discussion are in Section 5 of the paper.
 | --- | --- |
 | `frontend/` | React 19 + TypeScript + Vite interface: `src/App.tsx` (editor), `src/exercise.ts` (segmentation and glossary), `src/api.ts` (HTTP client), `src/diff.ts` (version comparison) and Vitest tests. |
 | `backend/` | FastAPI API: `main.py` (endpoints), `rules.py` (rules), `llm.py` (Ollama adapter), `hybrid.py` (merging and filter), `translation_memory.py`, `database.py` and `models.py` (SQLite). |
-| `backend/prompts/` | `hint-v4.txt` (the application's prompt, revised after the diagnostic phase and before the evaluation) and `hint-v3.txt` (the original prompt, kept to reproduce the evaluation). |
+| `backend/prompts/` | `hint-v4.txt` (the application's prompt, revised after the diagnostic phase and before the evaluation) and `hint-v3.txt` (the prompt used during development and retained as the baseline for the formal comparison). |
 | `tests/` | Backend tests: rules, API, persistence and version history, memory and logging, merging and the evaluation metrics. |
 | `data/development.json` | Ten development examples used in the pilot. |
 | `experiments/ollama-pilot/` | 23 October pilot with prompts v1 and v2 (script, prompts, reports and notes). |
@@ -198,5 +198,5 @@ The CSV files use `;` as separator and UTF-8 with BOM, so that they open correct
 
 - **Shared instance:** data is not separated by user, and memory and logs are shared by the whole instance. Exercises started before exercise identifiers existed keep identifiers derived only from the text.
 - **Local use only:** no authentication, permissive CORS and open export endpoints.
-- **No user accounts:** each student is separated by their browser, since exercise identifiers are random and stored there. On a shared server, memory suggestions and log exports are common to everyone.
+- **No user accounts:** exercise identifiers are stored in the browser and allow the timeline to be scoped to an exercise, but they do not provide account-level isolation. On a shared server, memory suggestions and log exports are common to everyone.
 - **Evaluation:** internal, on small synthetic sets, and it does not measure learning effects.
