@@ -12,8 +12,8 @@
         <p class="eyebrow">Informatics Engineering Project · University of Minho</p>
         <h1>Educational Translation Tool</h1>
         <p class="lead">
-          An open tool for practicing translation from English into European Portuguese, with a segmented
-          editor, translation memory, rule-based checks and hints from a local model that guide revision
+          A local web-based prototype for practicing translation from English into European Portuguese, with a segmented
+          editor, translation memory, rule-based checks and hints from a local model that aim to guide revision
           without giving away the solution.
         </p>
         <div class="meta-links">
@@ -29,24 +29,24 @@
           <h2>What problem does it address?</h2>
           <p>
             In translator education, the goal is not only to deliver translations faster but to develop
-            critical autonomy. Ready-made solutions from generative models can reduce the student's
-            reflection.
+            critical autonomy. Ready-made solutions from generative models may leave students with fewer opportunities
+            to reason through translation choices and revise their own work.
           </p>
           <p>
             This tool supports practice on short segments (EN → PT-PT). Students save their work, reuse
             previous translations, check formal constraints and ask for hints that point to where to revise,
-            leaving the rewording to them.
+            while aiming to leave the rewording to them.
           </p>
         </div>
         <div class="callout">
           <h3>What the prototype does</h3>
           <p>
             A segmented editor with SQLite persistence, translation memory, student justifications, a version
-            history with word-level comparison, a timeline of the student's actions, five deterministic rules (empty translation, numbers, glossary, placeholders and
-            tags) and hybrid hints that combine the rules with a local Qwen model served by Ollama, showing
-            the origin of each issue.
+            history with word-level comparison, a timeline of the student's actions, five deterministic rules
+            (empty translation, numbers, glossary, placeholders and tags), and hybrid hints that combine the
+            rules with a local Qwen model served by Ollama. Each issue is labelled with its origin.
           </p>
-          <p class="tag-status">Prototype completed and evaluated · 2026</p>
+          <p class="tag-status">Prototype evaluated internally · 2026</p>
         </div>
       </section>
 
@@ -78,9 +78,10 @@
             <span class="level-badge">Level 1</span>
             <h3>CAT core and persistence</h3>
             <p>
-              Segmented editor in React 19 with SQLite persistence through SQLAlchemy 2.0. Each segment keeps a
-              persistent identity when the source is edited, every saved change is kept in a version history,
-              and the student can justify each translation. A translation memory retrieves similar sources.
+              Segmented editor in React 19 with SQLite persistence through SQLAlchemy 2.0. When the source is edited,
+              unchanged lines keep their segment identifiers, translations, justifications and histories; changed
+              or new lines receive new identifiers. Saved changes to a translation or justification are kept in
+              version history. A translation memory retrieves similar source texts.
             </p>
           </article>
           <article class="level-card">
@@ -105,8 +106,8 @@
       <section class="panel results-preview">
         <h2>Evaluation results</h2>
         <p class="section-note">
-          40 test cases not used during development, with the application's original prompt (v3) and a revised
-          prompt (v4), which the application now uses.
+          40 held-out synthetic test cases, evaluated with v3 (the prompt used during development) and v4 (revised
+          after a diagnostic analysis and now used by the application).
         </p>
         <table class="results">
           <thead>
@@ -119,10 +120,21 @@
           </tbody>
         </table>
         <ul class="findings">
-          <li>The rules detect every problem within their scope; the model alone misses glossary violations but catches unit changes and added numbers.</li>
-          <li>With v3, 15 of the 20 hints returned by the model disclosed part or all of the correction. With v4, only 1 of 19 did, with comparable correctness and greater clarity.</li>
-          <li>None of the hints shown to the student with v4 disclosed the solution.</li>
+          <li>In the main 18-case scope, the rules detected all annotated problems. The model alone missed all glossary violations.</li>
+          <li>In the separate 10-case robustness scope, the model detected phenomena such as unit changes and numbers added only in the translation, which the rules do not interpret.</li>
+          <li>With v3, 15 of 20 model-generated issues disclosed part or all of the correction. With v4, 1 of 19 did, with comparable correctness (17/20 and 16/19) and greater clarity (9 and 13 issues judged clear).</li>
+          <li>After merging and filtering, none of the 10 v4 issues shown to students disclosed the solution.</li>
         </ul>
+      </section>
+
+      <section class="panel limitations-preview">
+        <h2>Scope and limitations</h2>
+        <p>
+          This is a prototype evaluated internally on a small set of synthetic EN–PT-PT cases. The evaluation
+          does not measure student learning. The current application has no user accounts or per-user data
+          separation; memory and logs are shared by the instance, and the API has no authentication and uses
+          permissive CORS. It is intended for local use rather than as a shared multi-user service.
+        </p>
       </section>
 
       <section class="panel workflow-preview">
@@ -132,7 +144,7 @@
             <h3>Backend (FastAPI and SQLite)</h3>
             <pre><code>python3 -m venv .venv
 .venv/bin/python -m pip install -r backend/requirements.txt
-.venv/bin/python -m uvicorn backend.main:app --port 8000</code></pre>
+.venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000</code></pre>
           </div>
           <div class="code-box">
             <h3>Frontend (React and Vite)</h3>
@@ -141,6 +153,11 @@ npm ci
 npm run dev</code></pre>
           </div>
         </div>
+        <p class="section-note">
+          For local model hints, install <a href="https://ollama.com">Ollama</a> and run
+          <code>ollama pull qwen3:4b-instruct-2507-q4_K_M</code>. Without Ollama, deterministic rule checks
+          remain available and hint requests return rule issues only.
+        </p>
       </section>
     </main>
 
