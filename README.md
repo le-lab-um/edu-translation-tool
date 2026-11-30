@@ -21,7 +21,7 @@ The interface is in Portuguese; button names are given below as they appear in t
 
 ## Evaluation results
 
-We evaluated the tool on 40 test cases (21 sources) that were not used during development, with two prompts: v3, the application's original prompt, and v4, revised after a diagnostic phase. Based on these results, the application now uses v4.
+We evaluated the tool on 40 held-out test cases (21 sources), comparing two prompt versions: v3, used during development, and v4, revised after a diagnostic analysis. Based on these results, the application now uses v4.
 
 | Method (main scope, 18 cases) | TP/FP/FN v3 | F1 v3 | TP/FP/FN v4 | F1 v4 |
 | --- | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ We evaluated the tool on 40 test cases (21 sources) that were not used during de
 | Hybrid | 10/2/0 | 90.9% | 10/1/0 | 95.2% |
 
 - **Detection (RQ1):** the rules detect every problem within their scope. The model alone misses all glossary violations but complements the rules on units and added numbers. The hybrid approach keeps the recall of the rules.
-- **Hint quality (RQ2):** with v3, 15 of the 20 hints returned by the model disclosed part or all of the correction. With v4, only 1 of 19 did, with comparable correctness (17 of 20 and 16 of 19 correct) and greater clarity (9 and 13 judged clear). After merging and filtering, none of the 10 hints shown to the student with v4 disclosed the solution.
+- **Hint quality (RQ2):** with v3, 15 of the 20 model-generated issues disclosed part or all of the correction. With v4, only 1 of 19 did, with comparable correctness (17 of 20 and 16 of 19 correct) and greater clarity (9 and 13 judged clear). After merging and filtering, none of the 10 hints shown to the student with v4 disclosed the solution.
 
 The full results and discussion are in Section 5 of the paper.
 
