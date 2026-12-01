@@ -1,8 +1,10 @@
-"""
-Nível 3 (versão inicial): adaptador para o modelo local servido pelo Ollama.
-Envia o original, a tradução, o contexto e o glossário (como dados, nunca como instruções)
-e valida a resposta JSON. Qualquer falha é devolvida como LLMError e nunca rompe a verificação:
-o motor de regras continua a ser a base do sistema.
+"""Integração assíncrona com o modelo local servido pelo Ollama.
+
+Envia o original, a tradução, o contexto e o glossário como dados, valida a
+resposta estruturada e converte falhas de transporte ou de formato em
+``LLMError``. A API pode assim manter as verificações determinísticas quando
+o modelo está desativado, indisponível, excede o tempo limite ou responde
+com conteúdo inválido.
 """
 
 import json
@@ -44,7 +46,7 @@ SCHEMA = {
 
 
 class LLMError(Exception):
-    """O modelo local não está disponível ou devolveu uma resposta inutilizável."""
+    """Falha na integração com o modelo, identificada pelo estado operacional."""
 
     def __init__(self, status: str, detail: str = ""):
         super().__init__(detail or status)
@@ -68,6 +70,8 @@ def validate_answer(answer: Any) -> list[dict[str, str]]:
 
 
 class OllamaClient:
+    """Cliente assíncrono para pedidos de revisão ao endpoint de chat do Ollama."""
+
     def __init__(
         self,
         base_url: str | None = None,
@@ -85,6 +89,11 @@ class OllamaClient:
     async def review(
         self, source: str, target: str, glossary: dict[str, dict], context: str = ""
     ) -> list[dict[str, str]]:
+        """Solicita uma revisão e devolve issues validados.
+
+        Lança ``LLMError`` com o estado adequado quando o modelo está
+        desativado, o pedido falha ou a resposta não respeita o contrato JSON.
+        """
         if not self.enabled:
             raise LLMError("disabled")
         user_input = {

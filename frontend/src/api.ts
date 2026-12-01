@@ -114,11 +114,13 @@ function readSegment(data: unknown, id: string): SavedSegment {
   return { target: data.target, justification };
 }
 
+/** Recupera a tradução e a justificação atualmente guardadas para um segmento. */
 export async function getSegment(id: string): Promise<SavedSegment> {
   const data = await requestJson(`/api/segments/${encodeURIComponent(id)}`);
   return readSegment(data, id);
 }
 
+/** Guarda a tradução e a justificação; só termina após a API confirmar ambos os valores. */
 export async function saveSegment(id: string, target: string, justification: string = ''): Promise<void> {
   const data = await requestJson(`/api/segments/${encodeURIComponent(id)}`, {
     method: 'PUT',
@@ -166,6 +168,10 @@ export type HintResult = {
 
 const LLM_STATUSES: LlmStatus[] = ['ok', 'disabled', 'unavailable', 'timeout', 'invalid', 'skipped'];
 
+/**
+ * Pede a combinação das regras com as sugestões do modelo local. Usa o prazo
+ * maior definido para operações que podem depender da inferência do Ollama.
+ */
 export async function requestHint(
   target: string,
   source: string,
@@ -198,6 +204,7 @@ export async function requestHint(
 
 export type MemoryMatch = { source: string; target: string; score: number };
 
+/** Procura pares por semelhança do texto de origem; o score não avalia a tradução. */
 export async function searchMemory(source: string): Promise<MemoryMatch[]> {
   const data = (await requestJson('/api/memory/search', {
     method: 'POST',
@@ -212,6 +219,7 @@ export async function searchMemory(source: string): Promise<MemoryMatch[]> {
   return matches as MemoryMatch[];
 }
 
+/** Guarda um par na memória partilhada, sem alterar o segmento que lhe deu origem. */
 export async function saveMemory(source: string, target: string): Promise<void> {
   await requestJson('/api/memory', {
     method: 'POST',
@@ -286,7 +294,10 @@ const EVENT_TYPES: EventType[] = [
   'memory_suggestion_used', 'version_restored',
 ];
 
-/** Percurso do exercício: eventos dos seus segmentos, por ordem cronológica. */
+/**
+ * Consulta os eventos associados ao identificador do exercício, por ordem
+ * cronológica. O identificador filtra o percurso, mas não autentica o aluno.
+ */
 export async function getTimeline(exerciseId: string): Promise<TimelineEvent[]> {
   const data = (await requestJson(`/api/exercises/${encodeURIComponent(exerciseId)}/events`)) as
     { exercise_id?: unknown; events?: unknown } | null;
@@ -302,4 +313,5 @@ export async function getTimeline(exerciseId: string): Promise<TimelineEvent[]> 
   }));
 }
 
+/** URL do endpoint de exportação de todos os eventos em JSON ou CSV. */
 export const EVENTS_EXPORT_URL = (format: 'json' | 'csv') => `/api/events/export?format=${format}`;

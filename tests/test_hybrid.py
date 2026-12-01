@@ -1,6 +1,7 @@
-"""
-Testes do nível 3 inicial: adaptador Ollama (servidor simulado), fusão e filtro anti-solução.
-Não é necessário ter o Ollama instalado: o servidor é simulado com httpx.MockTransport.
+"""Testes da integração com Ollama, fusão híbrida e filtro anti-solução.
+
+Não é necessário ter o Ollama instalado: os pedidos são simulados com
+``httpx.MockTransport``.
 """
 
 import json

@@ -1,3 +1,16 @@
+"""Executa o piloto histórico de prompts v1/v2 sobre um conjunto de desenvolvimento.
+
+O script comunica diretamente com a API local do Ollama, valida o formato e as
+categorias devolvidas e guarda incrementalmente um relatório temporário com
+respostas, configuração do modelo, hashes e tempos. Destina-se a reproduzir a
+experiência exploratória inicial; a avaliação final usa os scripts em
+``experiments/evaluation/``.
+
+Uso, a partir da raiz do repositório::
+
+    python experiments/ollama-pilot/run.py data/development.json --prompt v1
+"""
+
 import argparse
 import hashlib
 import json
@@ -15,6 +28,7 @@ MODEL = "qwen3:4b-instruct-2507-q4_K_M"
 BASE_URL = "http://localhost:11434"
 
 def api(path, payload=None):
+    """Faz um pedido HTTP à API local do Ollama e devolve o JSON recebido."""
     body = None if payload is None else json.dumps(payload).encode("utf-8")
     request = Request(
         BASE_URL + path, data=body,
@@ -25,6 +39,7 @@ def api(path, payload=None):
 
 
 def validate_answer(answer, categories):
+    """Valida os campos obrigatórios e limita as categorias às do conjunto."""
     if not isinstance(answer, dict) or set(answer) != {"issues"}:
         raise ValueError("A resposta deve conter apenas o campo issues.")
     if not isinstance(answer["issues"], list):
@@ -39,6 +54,7 @@ def validate_answer(answer, categories):
 
 
 def main():
+    """Lê os argumentos, executa uma chamada por caso e atualiza o relatório."""
     parser = argparse.ArgumentParser(description="Experiência local com os exemplos de desenvolvimento.")
     parser.add_argument("dataset", type=Path)
     parser.add_argument("--prompt", choices=("v1", "v2"), required=True,

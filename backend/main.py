@@ -1,7 +1,9 @@
-"""
-API em FastAPI para a aplicação de tradução.
-Liga os endpoints para guardar e ler segmentos (com histórico de versões e justificação)
-na base de dados local e corre as regras de verificação da tradução.
+"""API FastAPI da Educational Translation Tool.
+
+Expõe os endpoints de verificação determinística, pistas híbridas, persistência
+de segmentos e versões, memória de tradução e registo/exportação de eventos.
+A base de dados local é preparada na inicialização; as dependências de sessão
+e de acesso ao modelo podem ser substituídas nos testes.
 """
 
 import csv
@@ -193,7 +195,7 @@ def segment_versions(segment_id: SegmentId, db: Session = Depends(get_db)) -> Se
 
 
 # ---------------------------------------------------------------------------
-# Nível 3 (inicial): pistas híbridas = regras + LLM local
+# Nível 3: pistas híbridas, combinando regras e o modelo local
 # ---------------------------------------------------------------------------
 
 _llm_client = OllamaClient()
@@ -205,6 +207,8 @@ def get_llm_client() -> OllamaClient:
 
 
 class HintRequest(CheckRequest):
+    """Pedido de pistas: dados da verificação mais o contexto do exercício."""
+
     context: StrictStr = Field(default="", description="Contexto opcional do exercício.")
 
 
@@ -250,12 +254,16 @@ async def hint(request: HintRequest, llm: OllamaClient = Depends(get_llm_client)
 
 
 class MemorySaveRequest(BaseModel):
+    """Par original–tradução a guardar na memória partilhada da instância."""
+
     model_config = ConfigDict(extra="forbid")
     source: Annotated[str, StringConstraints(strict=True, strip_whitespace=True, min_length=1, max_length=5000)]
     target: Annotated[str, StringConstraints(strict=True, strip_whitespace=True, min_length=1, max_length=5000)]
 
 
 class MemorySearchRequest(BaseModel):
+    """Consulta de memória com limiar de similaridade e limite de resultados."""
+
     model_config = ConfigDict(extra="forbid")
     source: StrictStr
     threshold: int = Field(default=70, ge=0, le=100)
@@ -263,12 +271,16 @@ class MemorySearchRequest(BaseModel):
 
 
 class MemoryMatch(BaseModel):
+    """Par recuperado; ``score`` mede a similaridade entre os textos de origem."""
+
     source: str
     target: str
     score: int
 
 
 class MemorySearchResponse(BaseModel):
+    """Lista ordenada de correspondências da memória de tradução."""
+
     matches: list[MemoryMatch]
 
 
@@ -283,6 +295,8 @@ def save_memory(request: MemorySaveRequest, db: Session = Depends(get_db)) -> di
 
 
 class MemoryRemoveRequest(BaseModel):
+    """Par original–tradução que deve ser removido da memória."""
+
     model_config = ConfigDict(extra="forbid")
     source: StrictStr
     target: StrictStr
@@ -309,7 +323,7 @@ def search_memory(request: MemorySearchRequest, db: Session = Depends(get_db)) -
 
 
 # ---------------------------------------------------------------------------
-# Registos de utilização e exportação (OE4/OP3)
+# Registos de utilização e exportação
 # ---------------------------------------------------------------------------
 
 EVENT_TYPES = (
@@ -319,6 +333,8 @@ EVENT_TYPES = (
 
 
 class EventRequest(BaseModel):
+    """Evento de utilização enviado pela interface, com metadados opcionais."""
+
     model_config = ConfigDict(extra="forbid")
     session_id: Annotated[str, StringConstraints(strict=True, min_length=1, max_length=64)]
     type: Literal[EVENT_TYPES]  # type: ignore[valid-type]
@@ -342,6 +358,7 @@ def log_event(request: EventRequest, db: Session = Depends(get_db)) -> dict[str,
 
 
 def _event_rows(db: Session) -> list[dict[str, Any]]:
+    """Converte os eventos persistidos em registos serializáveis para exportação."""
     return [
         {
             "id": e.id, "session_id": e.session_id, "type": e.type,
@@ -391,11 +408,13 @@ class TimelineResponse(BaseModel):
 
 @app.get("/api/exercises/{exercise_id}/events", response_model=TimelineResponse)
 def exercise_timeline(exercise_id: ExerciseId, db: Session = Depends(get_db)) -> TimelineResponse:
-    """Percurso de um exercício: os eventos dele, por ordem cronológica.
+    """Devolve os eventos associados ao identificador do exercício, por ordem cronológica.
 
-    Inclui os eventos marcados com o identificador do exercício (como o início) e, para registos
-    anteriores a essa coluna, os dos segmentos cujo identificador começa por ele. O identificador
-    é aleatório e fica no browser do aluno; por isso cada aluno vê apenas o percurso dos seus exercícios.
+    Inclui eventos com ``exercise_id`` correspondente e, para registos anteriores
+    à existência dessa coluna, eventos cujos ``segment_id`` começa pelo mesmo
+    identificador. O valor é guardado no browser e funciona como filtro do
+    percurso; não autentica o aluno nem fornece controlo de acesso ou isolamento
+    entre utilizadores.
     """
     rows = (
         db.query(Event)
@@ -417,7 +436,7 @@ def exercise_timeline(exercise_id: ExerciseId, db: Session = Depends(get_db)) ->
 
 @app.get("/api/events/summary")
 def events_summary(db: Session = Depends(get_db)) -> dict[str, Any]:
-    """Resumo simples: eventos por tipo e taxa de pistas por verificação."""
+    """Resume o número total de eventos, sessões distintas e eventos por tipo."""
     rows = _event_rows(db)
     counts: dict[str, int] = {}
     for row in rows:

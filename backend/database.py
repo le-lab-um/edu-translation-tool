@@ -1,6 +1,8 @@
-"""
-Configuração da ligação ao SQLite com SQLAlchemy.
-Cria o ficheiro app.db na pasta data e fornece a sessão para os endpoints.
+"""Configuração do acesso à base de dados SQLite através do SQLAlchemy.
+
+Cria a pasta de dados quando necessário, define o engine e a fábrica de sessões
+e disponibiliza a dependência usada pelos endpoints. ``upgrade_schema`` aplica
+as migrações incrementais necessárias antes de ``create_all``.
 """
 
 import os
@@ -24,7 +26,12 @@ Base = declarative_base()
 
 
 def upgrade_schema(bind) -> None:
-    """Acrescenta colunas novas a bases criadas por versões anteriores (o create_all não altera tabelas)."""
+    """Acrescenta colunas em falta a bases de dados de versões anteriores.
+
+    O ``Base.metadata.create_all`` cria tabelas inexistentes, mas não altera
+    tabelas já existentes; por isso, esta função aplica as duas migrações
+    incrementais necessárias à persistência de justificações e eventos.
+    """
     inspector = inspect(bind)
     tables = inspector.get_table_names()
     additions = {
@@ -38,7 +45,7 @@ def upgrade_schema(bind) -> None:
 
 
 def get_db():
-    """Dependency para obter a sessão da BD por pedido."""
+    """Disponibiliza uma sessão SQLAlchemy por pedido e fecha-a no final."""
     db = SessionLocal()
     try:
         yield db

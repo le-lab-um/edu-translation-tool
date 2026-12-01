@@ -36,6 +36,7 @@ class SegmentVersion(Base):
     created_at = Column(DateTime, default=utc_now)
     __table_args__ = (UniqueConstraint("segment_id", "number", name="uq_segment_version"),)
 
+
 class MemoryEntry(Base):
     """Memória de tradução: par original/tradução guardado pelo aluno (nível 1)."""
 
@@ -49,7 +50,7 @@ class MemoryEntry(Base):
 
 
 class Event(Base):
-    """Registo de eventos de utilização (indicadores OE4/OP3); sem texto completo."""
+    """Registo de utilização com tipo, âmbito do exercício e payload JSON."""
 
     __tablename__ = "events"
 
